@@ -1,0 +1,904 @@
+/* HEAD */
+/* 헤더 레이아웃 전체 컨테이너 */
+#head_layout{
+  background-color: #f6f5f0; /* 연한 베이지 배경색 */
+  border: 1px solid #c8c8c8; /* 회색 테두리 */
+  position: fixed; /* 스크롤해도 상단에 고정 */
+  top: 0; /* 화면 최상단에 위치 */
+  width: 100%; /* 전체 너비 */
+  z-index: 100; /* 다른 요소 위에 표시 (높은 우선순위) */
+}
+
+/* 헤더 내부 컨테이너 (1200px 중앙 정렬) */
+#head_layout > .inner{
+  /* width: 1200px; 데스크탑의 가로 길이 = viewport */
+  height: 120px; /* 헤더 높이 */
+  /* margin: 0 auto; margin 값을 상하 0 , 좌우를 auto를 주면 정 가운데로 이동 */
+  /* position: relative; 로고 이미지를 inner영역을 "기준"으로 정 가운데에 배치하기 위함 */
+}
+
+/* 로고 이미지 컨테이너 */
+#head_layout .inner .logo{
+  position: absolute;  /* 절대 위치 (부모 기준) */
+  top: 0; /* 상단 0 */
+  bottom: 0; /* 하단 0 */
+  margin: auto;  /* top/bottom 0과 함께 수직 중앙 정렬 */
+  height: 75px; /* 로고 높이 (수직 중앙 정렬을 위해 필수) */
+  /* display: none; */
+}
+
+/* 로고 이미지 자체 스타일 */
+#head_layout .inner .logo img{
+}
+
+/* 서브 메뉴 컨테이너 (우측 상단) */
+#head_layout .inner .sub-menu{
+  position: absolute; /* 절대 위치 */
+  right: 0;  /* 우측에 배치 */
+  top: 10px;  /* 상단에서 10px 떨어짐 */
+  display: flex;  /* 플렉스 박스로 가로 정렬 */
+  /* display: none; */
+}
+
+/* 서브 메뉴 리스트 컨테이너 */
+#head_layout .inner .sub-menu .menu{
+    display: flex; /* 메뉴 항목들을 가로로 나열 */
+}
+
+/* 서브 메뉴 각 항목 */
+#head_layout .inner .sub-menu .menu li{
+  position: relative;  /* 가상 요소(구분선) 배치를 위한 기준점 */
+}
+
+/* 첫 번째 메뉴 항목의 구분선 숨김 */
+#head_layout .inner .sub-menu .menu li:first-child::before{
+  display: none; /* 첫 항목 앞에는 구분선 표시 안 함 */
+}
+
+/* 메뉴 항목 사이 구분선 (세로선) */
+#head_layout .inner .sub-menu .menu li::before{
+  content: '';  /* 빈 콘텐츠 (가상 요소 생성) */
+  display: block;  /* 블록 요소로 표시 */
+  width: 1px;  /* 선 두께 */
+  height: 12px;  /* 선 높이 */
+  background-color: #e5e5e5;  /* 연한 회색 */
+  position: absolute;  /* 절대 위치 */
+  top: 0;  /* 상단 0 */
+  bottom: 0;  /* 하단 0 */
+  left: 0;  /* 왼쪽에 배치 */
+  margin: auto;  /* 수직 중앙 정렬 */
+}
+
+/* 서브 메뉴 링크 스타일 */
+#head_layout .inner .sub-menu .menu li a{
+  /* background-color: white; 배경색 */
+  font-size: 12px;  /* 작은 글씨 */
+  display: block; /* a 태그는 인라인이므로 block으로 변경하여 공간 확보 */
+  padding: 12px 16px;  /* 클릭 영역 확보 (상하 12px, 좌우 16px) */
+  color: #656565;  /* 중간 회색 텍스트 */
+}
+
+/* 서브 메뉴 링크 호버 효과 */
+#head_layout .inner .sub-menu .menu li a:hover{
+  text-decoration: underline; /* 밑줄 표시 */
+}
+
+/* 검색창 컨테이너 */
+#head_layout .inner .sub-menu .search{
+  /* background-color: orange; 배경색 */
+  height: 34px;  /* 검색창 높이 */
+  position: relative;  /* 아이콘 배치를 위한 기준점 */
+}
+
+/* 검색창 포커스 시 아이콘 숨김 */
+#head_layout .inner .sub-menu .search.focused div{
+  opacity: 0;  /* 투명하게 만들어 아이콘 숨김 */
+}
+
+/* 검색 입력창 스타일 */
+#head_layout .inner .sub-menu .search input{
+  width: 36px; /* 기본 너비 (아이콘 크기) */
+  height: 34px; /* 높이 */
+  background-color: white; /* 흰색 배경 */
+  border-radius: 5px; /* 둥근 모서리 */
+  border: 1px solid #ccc; /* 회색 테두리 */
+  padding: 4px 10px; /* 내부 여백 */
+  box-sizing: border-box; /* padding/border 포함한 크기 계산 */
+  font-size: 12px; /* 작은 글씨 */
+  color: #777; /* 회색 텍스트 */
+  outline: none; /* 포커스 시 기본 외곽선 제거 */
+  transition: width .4s; /* 너비 변화에 0.4초 애니메이션 */
+  display: block; /* 블록 요소로 표시 */
+}
+
+/* 검색창 포커스 시 확장 */
+#head_layout .inner .sub-menu .search input:focus{
+  width: 190px; /* 포커스 시 너비 확장 */
+  /* border-color: #690; 테두리 색 변경*/
+}
+
+/* 검색 아이콘 (돋보기) */
+#head_layout .inner .sub-menu .search div.material-icons-round{
+  position: absolute; /* 절대 위치 */
+  height: 24px; /* 아이콘 높이 */
+  top: 0; /* 상단 0 */
+  bottom: 0; /* 하단 0 */
+  right: 5px; /* 우측에서 5px */
+  margin: auto; /* 수직 중앙 정렬 */
+  transition: opacity .4s; /* 투명도 변화에 0.4초 애니메이션 */
+}
+
+/* 메인 메뉴 컨테이너 (하단 네비게이션) */
+#head_layout .main-menu{
+  display: flex; /* 가로로 나열 */
+  position: absolute; /* 절대 위치 */
+  bottom: 0; /* 헤더 하단에 배치 */
+  right: 0; /* 우측 정렬 */
+}
+
+/* 메인 메뉴 각 항목 */
+#head_layout .main-menu .item{}
+
+/* 메인 메뉴 항목 이름 (표시되는 텍스트) */
+#head_layout .main-menu .item .item_name{
+  padding: 10px 20px 34px 20px; /* 상 10px, 좌우 20px, 하 34px */
+  font-size: 14px; /* 글자 크기 */
+}
+
+/* 메인 메뉴 항목 호버 시 스타일 */
+#head_layout .main-menu .item:hover .item_name{
+  background-color: #2c2a29; /* 어두운 배경 */
+  color: #690; /* 초록색 텍스트 */
+  text-decoration: underline; /* 밑줄 */
+}
+
+/* 메인 메뉴 드롭다운 컨텐츠 (서브메뉴) */
+#head_layout .main-menu .item .item_contents{
+  width: 100%; /* 전체 너비 */
+  position: fixed; /* 화면 기준 고정 위치 */
+  left: 0; /* 좌측 0 */
+  display: none; /* 기본적으로 숨김 */
+}
+
+/* 메인 메뉴 호버 시 드롭다운 표시 */
+#head_layout .main-menu .item:hover .item_contents{
+  display: block; /* 드롭다운 메뉴 표시 */
+}
+
+/* 드롭다운 메뉴 컨테이너 */
+#head_layout .main-menu .item .item_contents .contents_menu{
+  background-color: #2c2a29; /* 어두운 배경 */
+  /* height: 200px; */
+}
+
+/* 드롭다운 메뉴 최상위 리스트 */
+#head_layout .main-menu .item .item_contents .contents_menu > ul{
+  display: flex; /* 가로로 나열 */
+  padding: 20px 0; /* 상하 여백 */
+}
+
+/* 드롭다운 메뉴 각 카테고리 */
+#head_layout .main-menu .item .item_contents .contents_menu > ul >li{
+  width: 220px; /* 각 카테고리 너비 */
+}
+
+/* 드롭다운 카테고리 제목 */
+#head_layout .main-menu .item .item_contents .contents_menu > ul >li p{
+  padding: 3px 0; /* 상하 여백 */
+  font-size: 14px; /* 글자 크기 */
+  color: #fff; /* 흰색 텍스트 */
+}
+
+/* 드롭다운 서브메뉴 리스트 */
+#head_layout .main-menu .item .item_contents .contents_menu > ul >li ul{}
+
+/* 드롭다운 서브메뉴 각 항목 */
+#head_layout .main-menu .item .item_contents .contents_menu > ul >li ul li{
+  padding: 5px 0; /* 상하 여백 */
+  font-size: 12px; /* 작은 글씨 */
+  color: #999; /* 연한 회색 텍스트 */
+}
+
+/* 드롭다운 서브메뉴 항목 호버 효과 */
+#head_layout .main-menu .item .item_contents .contents_menu > ul >li ul li:hover{
+  color: #690; /* 초록색 텍스트 */
+  text-decoration: underline; /* 밑줄 */
+  cursor: pointer; /* 포인터 커서 */
+}
+
+/* 배지(뱃지) 컨테이너 (우측 상단 프로모션 이미지들) */
+#head_layout .badges{
+  position: absolute; /* 절대 위치 */
+  top: 132px; /* 헤더 하단(120px) + 여백(12px) */
+  right: -160px; /* 우측으로 160px 밖에 배치 (화면 밖) */
+}
+
+/* 개별 배지 스타일 */
+#head_layout .badges .badge{
+  border-radius: 10px; /* 둥근 모서리 */
+  overflow: hidden; /* 내용이 모서리 밖으로 나가지 않도록 */
+  width: 140px; /* 배지 너비 */
+  height: 96px; /* 배지 높이 */
+  margin-bottom: 8px; /* 배지 간 간격 */
+  cursor: pointer; /* 클릭 가능한 커서 */
+}
+
+/* 배지 이미지 */
+#head_layout .badges .badge img{
+  width: 100%;  /* 컨테이너 너비에 맞춤 */
+  height: 100%; /* 컨테이너 높이에 맞춤 */
+}
+
+
+/* BODY(본문영역) */
+/* 본문 레이아웃 (헤더 높이만큼 아래로 밀어냄) */
+#body_layout{
+  margin-top: 120px; /* 고정 헤더(120px) 아래에 본문 시작 */
+}
+
+/* BUNNER(메인 배너 섹션) */
+/* 배너 섹션 전체 */
+#body_layout section.banner{
+  background-image: url(./images/2025_winter_banner_bg.jpg); /* 배경 이미지 */
+  background-position: center; /* 배경 이미지 중앙 정렬 */
+}
+
+/* 배너 내부 컨테이너 */
+#body_layout section.banner .inner{
+  height: 646px; /* 배너 높이 */
+}
+
+/* 배너 타이틀 (메인 텍스트 이미지) */
+#body_layout section.banner .inner .title{
+  position: absolute; /* 절대 위치 */
+  left: 0; /* 좌측 정렬 */
+  top: 280px; /* 상단에서 280px */
+}
+
+/* 타이틀 이미지 */
+#body_layout section.banner .inner .title img{}
+
+/* 타이틀 내 버튼 링크 */
+#body_layout section.banner .inner .title a{
+  margin: 30px auto 0; /* 상단 30px, 좌우 중앙 정렬 */
+}
+
+/* 배너 컵 이미지들 컨테이너 */
+#body_layout section.banner .inner .cups{}
+
+/* 컵 이미지 공통 스타일 */
+#body_layout section.banner .inner .cups img{
+  position: absolute; /* 절대 위치로 자유롭게 배치 */
+}
+
+/* 각 컵 이미지의 개별 위치 */
+#body_layout section.banner .inner .cups img.cup1{
+  top: 120px; /* 상단에서 120px */
+  left: 440px; /* 좌측에서 440px */
+}
+#body_layout section.banner .inner .cups img.cup2{
+  top: 127px;
+  left: 766px;
+}
+#body_layout section.banner .inner .cups img.cup3{
+  top: 92px;
+  left: 595px;
+}
+#body_layout section.banner .inner .cups img.cup4{
+  top: 155px;
+  left: 920px;
+}
+#body_layout section.banner .inner .cups img.cup5{
+  top: 250px;
+  left: 1075px;
+}
+
+/* 페이드인 애니메이션용 클래스 (초기 상태 투명) */
+#body_layout section.banner .fade-in{
+  opacity: 0;  /* JavaScript로 애니메이션 처리 예정 */
+}
+
+/* NOTICE(공지사항 섹션) */
+/* 공지사항 섹션 전체 */
+#body_layout section.notice{}
+
+/* 공지사항 라인 컨테이너 */
+#body_layout section.notice .notice-line{
+  position: relative; /* 배경 요소들의 기준점 */
+}
+
+/* 공지사항 좌측 배경 (어두운 배경) */
+#body_layout section.notice .notice-line .bg-left{
+  position: absolute; /* 절대 위치 */
+  top: 0;
+  left: 0;
+  background-color: #333; /* 어두운 회색 배경 */
+  height: 100%; /* 전체 높이 */
+  width: 50%; /* 좌측 절반 */
+}
+
+/* 공지사항 우측 배경 (밝은 배경) */
+#body_layout section.notice .notice-line .bg-right{
+  position: absolute; /* 절대 위치 */
+  top: 0;
+  right: 0;
+  height: 100%; /* 전체 높이 */
+  width: 50%; /* 우측 절반 */
+  background-color: #fbf5ef; /* 연한 베이지 배경 */
+}
+
+/* 공지사항 내부 컨테이너 */
+#body_layout section.notice .notice-line .inner{
+  height: 62px; /* 공지사항 높이 */
+  /* background-color: pink; */
+  /*border: 1px solid red;  빨간 테두리 (개발용) */
+  display: flex; /* 좌우로 나눔 */
+}
+
+/* 공지사항 좌측 영역 (공지사항 내용) */
+#body_layout section.notice .notice-line .inner .inner_left{
+  width: 60%; /* 전체의 60% */
+  background-color: #333; /* 어두운 배경 */
+  height: 100%; /* 전체 높이 */
+  display: flex; /* 가로로 나열 */
+  align-items: center; /* 수직 중앙 정렬 */
+}
+
+/* 공지사항 좌측 "공지사항" 텍스트 */
+#body_layout section.notice .notice-line .inner .inner_left p{
+  color: #fff; /* 흰색 텍스트 */
+  font-size: 17px; /* 글자 크기 */
+  font-weight: 700; /* 굵게 */
+  margin-right: 20px; /* 우측 여백 */
+  width: 68px; /* 고정 너비 */
+}
+
+/* 공지사항 슬라이더 컨테이너 (Swiper) */
+#body_layout section.notice .notice-line .inner .inner_left .swiper-container{
+  /* background-color: palegoldenrod; */
+  flex-grow: 1; /* 남은 공간 모두 차지 */
+  height: 62px; /* 높이 */
+  overflow: hidden; /* 넘치는 내용 숨김 */
+  width: 500px; /* 너비 */
+}
+
+/* 공지사항 슬라이더 각 슬라이드 */
+#body_layout section.notice .notice-line .inner .inner_left .swiper-container .swiper-slide{
+  height: 62px; /* 높이 */
+  display: flex; /* 플렉스 박스 */
+  align-items: center; /* 수직 중앙 정렬 */
+}
+
+/* 공지사항 슬라이드 내 링크 */
+#body_layout section.notice .notice-line .inner .inner_left .swiper-container .swiper-slide a{
+  color: #fff; /* 흰색 텍스트 */
+  text-overflow: ellipsis; /* 넘치는 텍스트 "..." 처리 */
+  overflow: hidden; /* 넘치는 내용 숨김 */
+  white-space: nowrap; /* 줄바꿈 방지 */
+}
+
+/* 공지사항 "더보기" 버튼 영역 */
+#body_layout section.notice .notice-line .inner .inner_left .notice_more{
+  width: 62px; /* 너비 */
+  height: 62px; /* 높이 */
+  display: flex; /* 플렉스 박스 */
+  justify-content: center; /* 수평 중앙 정렬 */
+  align-items: center; /* 수직 중앙 정렬 */
+}
+
+/* 더보기 버튼 원형 테두리 박스 */
+#body_layout section.notice .notice-line .inner .inner_left .notice_more .notice_box{
+  border: 1px solid #fff; /* 흰색 테두리 */
+  border-radius: 100%; /* 완전한 원형 */
+  width: 32px; /* 너비 */
+  height: 32px; /* 높이 */
+}
+
+/* 더보기 버튼 아이콘 */
+#body_layout section.notice .notice-line .inner .inner_left .notice_more .material-icons-round{
+  color: #fff; /* 흰색 아이콘 */
+  font-size: 30px; /* 아이콘 크기 */
+}
+
+/* 공지사항 우측 영역 (프로모션 토글) */
+#body_layout section.notice .notice-line .inner .inner_right{
+  width: 40%; /* 전체의 40% */
+  height: 100%; /* 전체 높이 */
+  /* background-color: #690; */
+  display: flex; /* 플렉스 박스 */
+  align-items: center; /* 수직 중앙 정렬 */
+  justify-content: flex-end; /* 오른쪽 정렬 */
+}
+
+/* 공지사항 우측 텍스트 */
+#body_layout section.notice .notice-line .inner .inner_right p{
+  font-size: 17px; /* 글자 크기 */
+  font-weight: 700; /* 굵게 */
+}
+
+/* 프로모션 토글 버튼 */
+#body_layout section.notice .notice-line .inner .inner_right .toggle-promotion{
+  width: 62px; /* 너비 */
+  height: 62px; /* 높이 */
+  cursor: pointer; /* 클릭 가능한 커서 */
+  display: flex; /* 플렉스 박스 */
+  justify-content: center; /* 수평 중앙 정렬 */
+  align-items: center; /* 수직 중앙 정렬 */
+}
+
+/* 프로모션 토글 아이콘 */
+#body_layout section.notice .notice-line .inner .inner_right .toggle-promotion .material-icons-round{
+  font-size: 30px; /* 아이콘 크기 */
+}
+
+/*PROMOTION*/
+#body_layout .notice .promotion{
+  width: 100%; /* 전체 너비 사용 */
+  background-color: #f6f5f0;
+  position: relative;
+  height: 693px;
+  overflow: hidden;
+  transition: height .5s;
+}
+
+#body_layout .notice .promotion.hide{
+  height: 0;
+}
+
+#body_layout .notice .promotion .swiper-container{
+  width: calc(819px * 3 + 20px);
+  height: 553px;
+  /* background-color: chocolate; */
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%);
+  top: 40px;
+}
+#body_layout .notice .promotion .swiper-container .swiper-slide{
+  position: relative;
+  opacity: 0.5;
+  transition: opasity 1s;
+}
+#body_layout .notice .promotion .swiper-container .swiper-slide.swiper-slide-active{
+  opacity: 1;
+}
+
+#body_layout .notice .promotion .swiper-container .swiper-slide .btn{
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: auto;
+}
+
+/* reword */
+#body_layout .reward{
+  background-color: #1e3932;
+  padding: 50px 0;
+}
+
+#body_layout .reward .inner{
+  display: flex;
+  align-items: center;
+}
+#body_layout .reward .inner img{
+  height: fit-content;
+  margin-right: 30px;
+  width: 190px;
+}
+#body_layout .reward .inner .text-box{
+  flex-grow: 1;
+}
+
+#body_layout .reward .inner .text-box p{
+  color: #fff;
+}
+
+#body_layout .reward .inner .text-box p b{
+  color: #fff;
+  font-weight: bold;
+}
+
+/* #body_layout .reward .inner .text-box >div{} */
+#body_layout .reward .inner .text-box .text-box-top,
+#body_layout .reward .inner .text-box .text-box-bot{
+  display: flex;
+}
+#body_layout .reward .inner .text-box .text-box-top{
+  border-bottom: 1px solid #4b615b;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+}
+
+#body_layout .reward .inner .text-box .text-box-top .left > p,
+#body_layout .reward .inner .text-box .text-box-top .left > p b{
+font-size: 26px;
+}
+
+#body_layout .reward .inner .text-box .text-box-top .left > p:first-child{
+  margin-bottom: 15px;
+}
+
+#body_layout .reward .inner .text-box .left{
+  flex-grow: 1;
+}
+
+#body_layout .reward .inner .text-box .right{
+  width: 205px;
+}
+
+#body_layout .reward .inner .text-box .text-box-top .right{
+  display: flex;
+  align-items: end;
+}
+
+#body_layout .reward .inner .text-box .text-box-top .right a.btn{
+  width: 95px;
+  height: fit-content;
+}
+
+#body_layout .reward .inner .text-box .text-box-top .right a.btn:first-child{
+  margin-right: 10px;
+}
+
+#body_layout .reward .inner .text-box .text-box-bot .right a.btn{
+  width: 100%;
+}
+
+#body_layout .reward .inner .text-box .text-box-bot .right a.btn{
+  width: 100%;
+  font-size: 12px;
+}
+/* promotion */
+#body_layout .notice .promotion .swiper-pagination-bullet{
+  background-image: url(./images/promotion_slide_pager.png);
+  background-color: transparent;
+  width: 13px;
+  height: 13px;
+  outline: none;
+}
+#body_layout .notice .promotion .swiper-pagination-bullet.swiper-pagination-bullet-active{
+  background-image: url(./images/promotion_slide_pager_on.png);
+}
+#body_layout .notice .promotion .swiper-prev,
+#body_layout .notice .promotion .swiper-next{
+  width: 42px;
+  height: 42px;
+  border-radius: 100%;
+  outline: none;
+  border: 1px solid #333;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  z-index: 1;
+  top: 250px;
+  transition: background-color .4s;
+}
+
+#body_layout .notice .promotion .swiper-prev:hover,
+#body_layout .notice .promotion .swiper-next:hover{
+  background-color: #ffffffc4;
+}
+
+#body_layout .notice .promotion .swiper-prev{
+  left: 50%;
+  margin-left: -480px;
+}
+#body_layout .notice .promotion .swiper-next{
+  right: 50%;
+  margin-right: -480px;
+}
+
+/* season product */
+#body_layout .season-product{
+  background-image: url(./images/2025_season_product_bg.jpg);
+}
+#body_layout .season-product .inner{
+  height: 520px;
+}
+#body_layout .season-product .inner img{
+  width: 230px;
+  position: absolute;
+  left: 25%;
+  top: 20%;
+}
+#body_layout .season-product .inner .text-group{
+  position: absolute;
+  width: 350px;
+  top: 30%;
+  right: 25%;
+}
+#body_layout .season-product .inner .text-group p{
+  color: #fff;
+}
+#body_layout .season-product .inner .text-group p.top{
+  margin-bottom: 15px;
+  font-size: 25px;
+  font-weight: 700;
+}
+#body_layout .season-product .inner .text-group p.bottom{
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+#body_layout .reserve{
+  background-image: url(./images/2025_reserve_bg2.png);
+  position: relative;
+}
+#body_layout .reserve .inner{
+  height: 400px;
+
+}
+#body_layout .reserve .inner div{
+  position: absolute;
+  left: 10%;
+  top: 20%;
+  z-index: 2;
+}
+#body_layout .reserve .inner img{
+  margin-bottom: 25px;
+}
+#body_layout .reserve .inner div a.btn{
+  margin: 0 auto 0 230px;
+}
+#body_layout .reserve .reserve-bg{
+  background-image: url(./images/2025_reserve_bg1.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  position: absolute;
+  top: 0;
+  bottom: 0;  
+  left: 0;
+  right: 0;
+  z-index: 1;
+}
+
+/* PICK YOUR FAVORITE */
+#body_layout .pick-your-favorite{
+  background-image: url(./images/2025_favorite_bg.jpg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;   /* 이미지가 고정되어 움직이는 것처럼 보임 */
+  background-size: cover;  /* 이미지가 페이지에 꽉 참 */
+}
+
+#body_layout .pick-your-favorite .inner{
+  padding: 110px 0;
+  display: flex;
+}
+
+#body_layout .pick-your-favorite .inner >*{
+  height: fit-content;  
+}
+
+#body_layout .pick-your-favorite .text-group{
+  width: 360px;
+  display: flex;
+  justify-content: end;
+  flex-wrap: wrap; 
+}
+
+#body_layout .pick-your-favorite .text-group img:nth-child(2){
+  margin: 40px 0 30px 0;
+}
+
+/* RESERVE MAGAZINE */
+#body_layout .reserve-magazine{
+  background-image: url(./images/reserve_bg_pc.png);
+  background-repeat: no-repeat;
+  background-size: 100%;
+  background-position: center;
+}
+
+#body_layout .reserve-magazine .inner{
+  height: 400px;
+}
+
+#body_layout .reserve-magazine .text-group{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 15%;
+  z-index: 2;
+}
+#body_layout .reserve-magazine .text-group a.btn{
+  margin: 15px auto 0 auto;
+}
+#body_layout .reserve-magazine .text-group img{
+
+}
+#body_layout .reserve-magazine .bg{
+  position: absolute;
+  right: 95px;
+  top: 0;
+  z-index: 1;
+}
+
+/* FIND STORE */
+#body_layout .find-store{
+  background-image: url(./images/find_store_bg.jpg);
+}
+#body_layout .find-store .inner{
+    height: 400px;
+}
+#body_layout .find-store .inner .texture1{
+  position: absolute;
+  top: 0;
+  left: 450px;
+}
+#body_layout .find-store .inner .texture2{
+  position: absolute;
+  bottom: 0;
+  right: 50px;
+
+}
+#body_layout .find-store .inner .img1{
+  position: absolute;
+  top: 0;
+  left: 100px;
+}
+#body_layout .find-store .inner .img2{
+  position: absolute;
+  top: 37%;
+  left: 330px;
+}
+#body_layout .find-store .inner .text-group{
+  position: absolute;
+  top: 30%;
+  right: 150px;
+
+}
+#body_layout .find-store .inner .text-group .title{
+  
+}
+#body_layout .find-store .inner .text-group .description{
+  margin: 20px 0 30px 0;
+}
+
+/* AWARDS */
+#body_layout .awards{
+  background-color: #272727;
+}
+#body_layout .awards .inner{
+  padding: 40px 0;
+}
+#body_layout .awards .inner .swiper-container{
+  width: 100%;
+  height: 40px;
+  overflow: hidden;
+}
+
+#body_layout .awards .swiper-prev,
+#body_layout .awards .swiper-next{
+  width: 42px;
+  height: 42px;
+  border-radius: 100%;
+  border: 1px solid #fff;
+  outline: none;
+  cursor: pointer;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0.3;
+  transition: .3s;
+}
+
+#body_layout .awards .swiper-prev{
+  left: -100px;
+}
+#body_layout .awards .swiper-next{
+  right: -100px;
+}
+
+#body_layout .awards .swiper-prev span,
+#body_layout .awards .swiper-next span{
+  color: #fff;
+
+}
+#body_layout .awards .swiper-prev:hover,
+#body_layout .awards .swiper-next:hover{
+  background-color: #fff;
+  color: #333;
+}
+#body_layout .awards .swiper-prev:hover span,
+#body_layout .awards .swiper-next:hover span{
+  color: #333;
+}
+
+/* FOOT */
+#foot_layout{
+  background-color: #272727;
+  border-top: 1px solid #333;
+}
+#foot_layout .inner{
+  padding: 40px 0;
+}
+#foot_layout .inner .menu{
+  display: flex;
+  justify-content: center;
+}
+#foot_layout .inner .menu li{
+  position: relative;
+}
+#foot_layout .inner .menu li:first-child:before{
+  display: none;
+}
+#foot_layout .inner .menu li:first-child a{
+  color: #690;
+}
+
+#foot_layout .inner .menu li::before{
+  content: '';
+  display: block;
+  width: 3px;
+  height: 3px;
+  background-color: #555;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  border-radius: 100%;
+}
+#foot_layout .inner .menu li a{
+  color: #fff;
+  padding: 15px;
+}
+#foot_layout .inner .btn-group{
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+#foot_layout .inner .btn-group .btn{
+  margin-right: 20px;
+  font-size: 12px;
+}
+#foot_layout .inner .btn-group .btn:last-child{
+  margin-right: 0;
+}
+
+#foot_layout .inner .info{
+  text-align: center;
+}
+#foot_layout .inner .info span{
+  font-size: 12px;
+  color: #999;
+  margin-right: 20px;
+}
+#foot_layout .inner .info span:last-child{
+  margin-right: 0;
+}
+
+#foot_layout .inner .copyright{
+  font-size: 12px;
+  color: #999;
+  text-align: center;
+  margin: 15px auto 30px;
+}
+
+#foot_layout .inner .logo{
+  margin: 0 auto;
+}
+
+/* TO-TOP */
+#to-top{
+  width: 42px;
+  height: 42px;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  background-color: #333;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 9;
+}
